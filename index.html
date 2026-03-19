@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- SEO -->
+  <meta name="description" content="MilrosStreams - Buscador de rádios online. Ouça milhares de rádios ao vivo gratuitamente.">
+  <meta name="keywords" content="rádio online, streaming, música, estações de rádio, ouvir rádio, rádios brasileiras">
+  <meta name="author" content="MilrosStreams">
+  <meta name="theme-color" content="#070b14">
+  <title>MilrosStreams | Buscador de Rádios Online</title>
+
+  <!-- Favicon (substitua pelos seus arquivos) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Headers de segurança (CSP) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://*.api.radio-browser.info https://*.milrosstream.com.br; media-src *; img-src 'self' data: https: http:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://milrosstream.com.br/">
+  <meta property="og:title" content="MilrosStreams - Buscador de Rádios Online">
+  <meta property="og:description" content="Ouça milhares de rádios ao vivo gratuitamente.">
+  <meta property="og:image" content="https://milrosstream.com.br/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://milrosstream.com.br/">
+  <meta name="twitter:title" content="MilrosStreams - Buscador de Rádios Online">
+  <meta name="twitter:description" content="Ouça milhares de rádios ao vivo gratuitamente.">
+  <meta name="twitter:image" content="https://milrosstream.com.br/twitter-image.jpg">
+
+  <!-- Pré-conexões -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://de1.api.radio-browser.info">
+  <link rel="dns-prefetch" href="https://de1.api.radio-browser.info">
+
+  <!-- Fontes e ícones com SRI -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" integrity="sha384-P91Fx32VT8tIxfSrCbu22hqjrkPlVOqZDiW8pVVgmmriI8OZHyUDXLZHCn5eGVAU" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header role="banner">
+    <div class="header-left" onclick="window.scrollTo({top:0,behavior:'smooth'});" role="button" tabindex="0" aria-label="Voltar ao topo">
+      <div class="brand-logo" aria-hidden="true">MS</div>
+      <div class="logo-text">MilrosStreams</div>
+    </div>
+    <div class="top-actions">
+      <button class="category-btn" id="categoryBtn" aria-expanded="false" aria-haspopup="true" aria-label="Categorias de rádio">Rádios</button>
+      <div class="header-search" role="search">
+        <input type="text" id="headerSearchInput" placeholder="Buscar rádios..." aria-label="Buscar estações de rádio">
+        <button id="headerSearchBtn" aria-label="Buscar">🔍</button>
+      </div>
+      <button class="install-btn" id="installBtn">📲 Instalar App</button>
+      <button class="login-btn" id="loginBtn">Entrar</button>
+    </div>
+    <div class="dropdown" id="dropdownMenu">
+      <button data-type="country">🌎 Países</button>
+      <button data-type="state">📍 Região</button>
+      <button data-type="tag">🎵 Gênero</button>
+    </div>
+    <div class="menu-mobile">
+      <button id="menuToggle" class="menu-btn" aria-label="Menu" aria-expanded="false">⋮</button>
+      <div id="menuDropdown" class="menu-dropdown">
+        <button id="btnBusca">🔎 Buscar</button>
+        <button id="btnAuth">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Busca mobile -->
+  <div id="mobileSearchContainer" class="mobile-search-container">
+    <div class="mobile-search-wrapper">
+      <input type="text" id="mobileSearchInput" placeholder="Buscar rádios...">
+      <button id="mobileSearchBtn">Buscar</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-logo" aria-hidden="true">MS</div>
+    <h1>Ouça rádios online <br><span>grátis de todo o mundo</span></h1>
+    <p>Acesse o rádio global em um só lugar. Descubra milhares de estações.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" id="exploreBtn">🔍 Ouvir Agora</button>
+      <button class="btn-secondary" id="favBtn">💜 Meus Favoritos</button>
+    </div>
+  </section>
+
+  <!-- GRADE DE RÁDIOS -->
+  <section class="results" aria-labelledby="results-heading">
+    <h2 id="results-heading" class="sr-only">Resultados da busca</h2>
+    <div class="radio-grid" id="radioGrid"></div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="features">
+    <div class="features-header">
+      <h2>Recursos</h2>
+      <h3>Tudo o que Você Precisa</h3>
+      <p>Uma experiência completa de rádio ao seu alcance</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-globe-americas"></i></div><h4>Cobertura Global</h4><p>Acesse milhares de estações do mundo todo</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-search"></i></div><h4>Busca Inteligente</h4><p>Encontre rádios por nome, gênero, país</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-heart"></i></div><h4>Salve Favoritos</h4><p>Crie sua coleção pessoal</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-headphones"></i></div><h4>Alta Qualidade</h4><p>Ouça com a melhor qualidade de áudio</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div>
+        <div class="footer-logo"><div class="brand-logo">MS</div><div class="logo-text">MilrosStreams</div></div>
+        <p class="footer-desc">Descubra e ouça milhares de estações de rádio de todo o mundo.</p>
+      </div>
+      <div>
+        <h3>Links Rápidos</h3>
+        <ul class="footer-links">
+          <li><a onclick="window.scrollTo({top:0,behavior:'smooth'});">Início</a></li>
+          <li><a onclick="window.searchRadios('fm');">Ouvir Agora</a></li>
+          <li><a onclick="window.showFavorites();">Meus Favoritos</a></li>
+          <li><a onclick="window.openModal('privacidade');">Política de Privacidade</a></li>
+          <li><a onclick="window.openModal('cookies');">Política de Cookies</a></li>
+          <li><a onclick="window.openModal('termos');">Termos de Uso</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Redes Sociais</h3>
+        <div class="social-icons">
+          <a href="#" target="_blank" aria-label="Google"><i class="fab fa-google"></i></a>
+          <a href="#" target="_blank" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+          <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 MilrosStreams. Todos os direitos reservados.</div>
+      <div><span class="heart">❤️</span> Feito com amor para amantes de rádios</div>
+      <div>👥 Usuários cadastrados: <span id="userCount">0</span></div>
+    </div>
+  </footer>
+
+  <!-- PLAYER -->
+  <div class="player">
+    <div id="nowPlaying">Nenhuma rádio tocando</div>
+    <audio id="audio" controls></audio>
+  </div>
+
+  <!-- MODAIS -->
+  <div id="modal-login" class="modal-overlay login-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="window.closeModal('login')" aria-label="Fechar">&times;</button>
+      <h2>Entre ou Cadastre-se</h2>
+      <p>Acesse sua conta para salvar rádios favoritas</p>
+      <div class="login-form">
+        <input type="email" id="loginEmail" placeholder="E-mail" autocomplete="email">
+        <input type="password" id="loginPassword" placeholder="Senha" autocomplete="current-password">
+        <button onclick="window.doLogin()" class="btn-login">Entrar</button>
+        <button onclick="window.showRegisterForm()" class="btn-register">Criar conta</button>
+        <div id="loginMessage" class="login-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-register" class="modal-overlay login-modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="window.closeModal('register')" aria-label="Fechar">&times;</button>
+      <h2>Criar Conta</h2>
+      <p>Cadastre-se para salvar suas rádios favoritas</p>
+      <div class="login-form">
+        <input type="text" id="registerName" placeholder="Nome" autocomplete="name">
+        <input type="email" id="registerEmail" placeholder="E-mail" autocomplete="email">
+        <input type="password" id="registerPassword" placeholder="Senha" autocomplete="new-password">
+        <input type="password" id="registerConfirmPassword" placeholder="Confirmar senha" autocomplete="new-password">
+        <button onclick="window.doRegister()">Cadastrar</button>
+        <div id="registerMessage" class="login-message"></div>
+        <p class="login-link">Já tem conta? <a onclick="window.switchToLogin()">Entrar</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-privacidade" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="window.closeModal('privacidade')" aria-label="Fechar">&times;</button>
+      <h2>Política de Privacidade</h2>
+      <p><strong>Última atualização:</strong> 12 de março de 2026</p>
+      <p>A MilrosStreams valoriza a privacidade e a transparência no tratamento de dados pessoais dos seus usuários. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas informações, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018) e demais normas aplicáveis.</p>
+      <h3>1. Quem é o controlador dos seus dados?</h3>
+      <p>A MilrosStreams, doravante denominada “nós” ou “controladora”, é responsável pelo tratamento dos dados pessoais coletados neste site.<br>E-mail para contato: <strong>contato.milrosstreams@hotmail.com</strong></p>
+      <h3>2. Quais dados coletamos e para quais finalidades?</h3>
+      <p>Coletamos apenas as informações necessárias para oferecer a melhor experiência de rádio online.</p>
+      <ul>
+        <li><strong>Dados fornecidos voluntariamente:</strong> Nome e e-mail (necessários para criação de conta e salvamento de favoritos); preferências de estações (rádios favoritas).</li>
+        <li><strong>Dados coletados automaticamente:</strong> Endereço IP, tipo de navegador e dispositivo; dados de interação com o player (como a rádio tocada, para eventual restauração da sessão).</li>
+        <li><strong>Dados de terceiros:</strong> API Radio-Browser (compartilhamento de IP) e serviços de hospedagem/CDN.</li>
+        <li><strong>Armazenamento local (localStorage/sessionStorage):</strong> utilizado para manter favoritos e última rádio tocada.</li>
+      </ul>
+      <h3>3. Base legal para o tratamento</h3>
+      <p>Consentimento (para criação de conta e salvamento de favoritos); legítimo interesse (melhorar serviços, segurança); cumprimento de obrigação legal.</p>
+      <h3>4. Compartilhamento de dados</h3>
+      <p>Não vendemos dados. Compartilhamos com a API Radio-Browser, provedores de hospedagem e por obrigação legal.</p>
+      <h3>5. Seus direitos como titular</h3>
+      <p>Você pode solicitar confirmação, acesso, correção, eliminação, portabilidade e revogação do consentimento. Para isso, envie e-mail para <strong>contato.milrosstreams@hotmail.com</strong>.</p>
+    </div>
+  </div>
+
+  <div id="modal-cookies" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="window.closeModal('cookies')" aria-label="Fechar">&times;</button>
+      <h2>Política de Cookies</h2>
+      <p><strong>Última atualização:</strong> 12 de março de 2026</p>
+      <p>Esta Política de Cookies explica o que são cookies, como os utilizamos no site da MilrosStreams e como você pode gerenciá-los, em conformidade com a LGPD.</p>
+      <h3>1. O que são cookies?</h3>
+      <p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo quando você visita um site.</p>
+      <h3>2. Tipos de cookies que utilizamos</h3>
+      <ul>
+        <li><strong>Cookies essenciais:</strong> Necessários para o funcionamento básico (player, autenticação, salvamento de favoritos).</li>
+        <li><strong>Cookies de funcionalidade:</strong> Lembram suas preferências (região, última rádio tocada).</li>
+        <li><strong>Cookies analíticos:</strong> Atualmente não utilizamos ferramentas de análise como Google Analytics.</li>
+        <li><strong>Cookies de marketing:</strong> No momento, não utilizamos cookies de marketing.</li>
+      </ul>
+      <h3>3. Tecnologias semelhantes (localStorage e sessionStorage)</h3>
+      <p>Utilizamos o armazenamento local do navegador para guardar suas rádios favoritas (localStorage) e manter a última rádio tocada durante a navegação (sessionStorage).</p>
+      <h3>4. Cookies de terceiros</h3>
+      <p>Serviços como Radio-Browser, Font Awesome e Google Fonts podem definir seus próprios cookies ou armazenar informações localmente.</p>
+      <h3>5. Como gerenciar ou desativar cookies?</h3>
+      <p>Você pode controlar os cookies nas configurações do seu navegador. A desativação pode afetar a funcionalidade do site.</p>
+      <h3>6. Contato</h3>
+      <p>E-mail: <strong>contato.milrosstreams@hotmail.com</strong></p>
+    </div>
+  </div>
+
+  <div id="modal-termos" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="window.closeModal('termos')" aria-label="Fechar">&times;</button>
+      <h2>Termos de Uso</h2>
+      <p><strong>Última atualização:</strong> 2026</p>
+      <p>Bem-vindo ao MilrosStreams. Ao acessar ou utilizar este site, você concorda com os presentes Termos de Uso. Caso não concorde, recomendamos que não utilize a plataforma.</p>
+      <h3>1. SOBRE O SERVIÇO</h3>
+      <p>O MilrosStreams é uma plataforma digital que permite aos usuários buscar, acessar e ouvir estações de rádio online de diversas partes do mundo. O serviço funciona como um agregador de conteúdo, utilizando APIs de terceiros para disponibilizar transmissões públicas de rádio.</p>
+      <h3>2. USO DA PLATAFORMA</h3>
+      <ul>
+        <li>Utilizar a plataforma apenas para fins legais</li>
+        <li>Não tentar invadir, explorar ou comprometer a segurança do sistema</li>
+        <li>Não utilizar scripts automatizados para sobrecarregar o serviço</li>
+        <li>Não reproduzir, copiar ou redistribuir o conteúdo sem autorização</li>
+      </ul>
+      <h3>3. CADASTRO DE USUÁRIO</h3>
+      <p>Algumas funcionalidades (como favoritos) exigem cadastro. O usuário se compromete a fornecer informações verdadeiras, manter a confidencialidade de sua senha e ser responsável por todas as atividades realizadas em sua conta.</p>
+      <h3>4. CONTEÚDO DE TERCEIROS</h3>
+      <p>As rádios disponíveis na plataforma são fornecidas por terceiros. O MilrosStreams não hospeda diretamente os conteúdos de áudio, não controla a programação das rádios e não se responsabiliza por conteúdos transmitidos.</p>
+      <h3>5. DIREITOS AUTORAIS</h3>
+      <p>Todo o conteúdo exibido (interface, design, marca, código) é protegido por direitos autorais. É proibido copiar, reutilizar ou criar versões clonadas da plataforma.</p>
+      <h3>6. PRIVACIDADE</h3>
+      <p>O uso do site também está sujeito à Política de Privacidade. Podemos coletar dados como nome, e-mail, preferências e dados técnicos de acesso.</p>
+      <h3>7. LIMITAÇÃO DE RESPONSABILIDADE</h3>
+      <p>O MilrosStreams não garante disponibilidade contínua do serviço, funcionamento de todas as rádios ou qualidade do áudio. A plataforma é fornecida "como está".</p>
+      <h3>8. MODIFICAÇÕES</h3>
+      <p>Estes termos podem ser atualizados a qualquer momento, sem aviso prévio. Recomendamos que o usuário revise periodicamente esta página.</p>
+      <h3>9. CANCELAMENTO DE CONTA</h3>
+      <p>O usuário pode solicitar a exclusão da conta a qualquer momento. O MilrosStreams também pode suspender contas que violem estes termos.</p>
+      <h3>10. CONTATO</h3>
+      <p>Para dúvidas ou solicitações: <strong>contato.milrosstreams@hotmail.com</strong></p>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
